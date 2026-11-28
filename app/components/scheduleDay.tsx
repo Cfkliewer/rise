@@ -32,13 +32,8 @@ export const ScheduleDay: FC<Props> = ({ day, custom }) => {
 
 	const get615 = () => {
 		switch (day) {
-			case "T":
-			case "TH":
-				return <div className="border-stone-900 bg-amber-300 rounded-lg px-2 text-stone-900 text-xl xl:text-2xl 2xl:text-3xl py-1">6:15 p.m. (Bootcamp)</div>
 			case "W":
 				return <div className="text-stone-900 text-xl xl:text-2xl 2xl:text-3xl  py-1">6:15 p.m. (Strength Class)</div>
-			case "M":
-				return <div className="text-stone-900 text-xl xl:text-2xl 2xl:text-3xl  py-1">6:15 p.m. (Workout of the Day)</div>
 			default:
 				return;
 
@@ -61,6 +56,10 @@ export const ScheduleDay: FC<Props> = ({ day, custom }) => {
 		switch (day) {
 			case "F":
 				return <div className="text-stone-900 text-xl xl:text-2xl 2xl:text-3xl  py-1">5:15 p.m. (Strength Class)</div>
+			case "M":
+			case "T":
+			case "TH":
+				return <div className="text-stone-900 text-xl xl:text-2xl 2xl:text-3xl  py-1">5:30 p.m. (Workout of the Day)</div>
 			default:
 				return <div className="text-stone-900 text-xl xl:text-2xl 2xl:text-3xl  py-1">5:15 p.m. (Workout of the Day)</div>
 		}
