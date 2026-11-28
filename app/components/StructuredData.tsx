@@ -12,7 +12,7 @@ const faq = [
 	{
 		question: "What are your class times?",
 		answer:
-			"We offer classes throughout the day Monday-Sunday. Weekday morning classes start at 5:00 AM, with midday options at 12:00 PM and evening classes at 5:15 PM and 6:15 PM. Weekend classes are available Saturday mornings at 8:15 AM and 9:15 AM, and Sunday at 10:00 AM. We also have Open Gym time Monday-Friday at 4:00 PM.",
+			"We offer classes throughout the day Monday-Sunday. Weekday morning classes start at 5:00 AM, with midday options at 12:00 PM and evening classes at 5:30 PM Monday, Tuesday and Thursday and at 5:15 PM and 6:15 PM on Wednesday (5:15 PM on Friday). Weekend classes are available Saturday mornings at 8:15 AM and 9:15 AM, and Sunday at 10:00 AM. We also have Open Gym time Monday-Friday at 4:00 PM.",
 	},
 	{
 		question: "How much does a membership cost?",
