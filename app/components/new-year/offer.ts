@@ -13,7 +13,7 @@ export const OFFER = {
     { title: "Coach-led workouts", desc: "Every class is coached, with options for every movement." },
     { title: "Nutrition guidance", desc: "Real food plans for real lifestyles. No fads." },
     { title: "Accountability & support", desc: "Coaches who keep you showing up." },
-    { title: "All fitness levels welcome", desc: "You don't need to be in shape to start." },
+    { title: "Beginners welcome", desc: "Never done a class like this? You don't need to be in shape to start." },
     { title: "A true community", desc: "Strangers on day one. Your biggest cheerleaders after that." },
   ],
 } as const;

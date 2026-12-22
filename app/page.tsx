@@ -127,7 +127,9 @@ export default function Home() {
   // ─── STATE ───
   const [emailSent, setEmailSent] = useState(false);
   const [hideFloatingCta, setHideFloatingCta] = useState(false);
-  const [selectedDay, setSelectedDay] = useState(new Date().getDay());
+  // The page is prerendered, so the server cannot know today: start on Monday and switch after hydration.
+  const [selectedDay, setSelectedDay] = useState(1);
+  useEffect(() => setSelectedDay(new Date().getDay()), []);
   const [formValues, setFormValues] = useState({ name: "", email: "", phone: "", goals: "" });
   const [formError, setFormError] = useState<string | undefined>();
 
@@ -246,6 +248,12 @@ export default function Home() {
           }
         }
 
+        @keyframes schedule-day-in {
+          0% { opacity: 0; transform: translateX(40px); }
+          100% { opacity: 1; transform: translateX(0); }
+        }
+        .schedule-day { animation: schedule-day-in 0.3s ease-out; }
+
         /* FAQ Details/Summary styling */
         details summary::-webkit-details-marker {
           display: none;
@@ -272,7 +280,7 @@ export default function Home() {
         <div className="bg-[#FFD700] text-black py-1.5 sm:py-2 overflow-hidden relative z-50">
           <div className="animate-ticker whitespace-nowrap flex">
             {Array(8).fill(null).map((_, i) => (
-              <span key={i} className="heading-font text-sm sm:text-lg tracking-[0.2em] sm:tracking-[0.3em] mx-4 sm:mx-8">
+              <span key={i} aria-hidden={i > 0} className="heading-font text-sm sm:text-lg tracking-[0.2em] sm:tracking-[0.3em] mx-4 sm:mx-8">
                 NEW YEAR. STRONGER YOU. — JANUARY KICKSTART — $99 — 6 WEEKS UNLIMITED CLASSES — STARTS JANUARY 4 — 822 ATHLETICS — EDMOND OK —
               </span>
             ))}
@@ -290,7 +298,7 @@ export default function Home() {
         <section className="py-14 sm:py-24 px-4 relative">
           <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #FFD700 0px, #FFD700 1px, transparent 1px, transparent 40px)" }} />
           <div className="max-w-6xl mx-auto relative z-10">
-            <motion.div initial={{ y: 60, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-10 sm:mb-16">
+            <motion.div initial={{ y: 60 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-10 sm:mb-16">
               <span className="marker-font text-[#FF006E] text-base sm:text-xl">{"// NOT JUST REPS"}</span>
               <h2 className="heading-font text-[10vw] sm:text-[12vw] md:text-[6rem] text-white leading-[0.9] mt-2">
                 SEE OUR <span className="text-[#FFD700]">SUCCESS</span>
@@ -302,8 +310,8 @@ export default function Home() {
               {TESTIMONIALS.map((t, i) => (
                 <motion.div
                   key={i}
-                  initial={{ y: 60, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
+                  initial={{ y: 60 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className={`flex flex-col ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-4 sm:gap-6 items-stretch`}
@@ -336,13 +344,13 @@ export default function Home() {
         {/* ════════════════ PRICING ════════════════ */}
         <section className="py-14 sm:py-20 px-4 bg-[#0F0F0F] relative">
           <div className="max-w-5xl mx-auto">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
               <span className="marker-font text-[#FF006E] text-base sm:text-xl">{"// INVEST IN YOURSELF"}</span>
-              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">PRICING</h2>
+              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">MEMBERSHIP PRICING</h2>
             </motion.div>
 
             {/* January Kickstart featured */}
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }}
               className="bg-[#D83728] p-5 sm:p-8 md:p-10 relative overflow-hidden mb-4 sm:mb-6 border-2 border-[#D83728] hover:border-[#FFD700] transition-colors"
             >
               <div className="absolute top-0 left-0 bg-[#FFD700] text-black heading-font text-xs sm:text-sm px-6 sm:px-8 py-1 transform -rotate-45 -translate-x-4 sm:-translate-x-6 translate-y-2 sm:translate-y-3">HOT DEAL</div>
@@ -370,7 +378,7 @@ export default function Home() {
             {/* Monthly pricing */}
             <div className="space-y-1.5 sm:space-y-2">
               {PRICING.map((p, i) => (
-                <motion.div key={i} initial={{ x: -40, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                <motion.div key={i} initial={{ x: -40 }} whileInView={{ x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                   className="flex justify-between items-center bg-[#111] border border-[#222] px-4 sm:px-6 md:px-8 py-3.5 sm:py-5 hover:border-[#FFD700] transition-all group"
                 >
                   <span className="heading-font text-base sm:text-2xl md:text-3xl text-white group-hover:text-[#FFD700] transition-colors">{p.plan}</span>
@@ -385,12 +393,12 @@ export default function Home() {
         <TornEdge color="#FFD700" />
         <section className="bg-[#FFD700] text-black py-10 sm:py-16 px-4 noise-bg">
           <div className="max-w-5xl mx-auto">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-6 sm:mb-12">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-6 sm:mb-12">
               <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl">DISCOUNTS</h2>
             </motion.div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
               {DISCOUNTS.map((d, i) => (
-                <motion.div key={i} initial={{ y: 30, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                <motion.div key={i} initial={{ y: 30 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                   className={`bg-black text-center p-4 sm:p-6 group active:bg-[#D83728] hover:bg-[#D83728] transition-all duration-300 ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}
                 >
                   <div className="heading-font text-sm sm:text-lg md:text-xl text-white mb-1 sm:mb-2">{d.label}</div>
@@ -406,9 +414,9 @@ export default function Home() {
         <section className="py-14 sm:py-24 px-4 relative">
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#111] to-[#0A0A0A]" />
           <div className="max-w-5xl mx-auto relative z-10">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
               <span className="marker-font text-[#FF006E] text-base sm:text-xl">{"// SHOW UP"}</span>
-              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">SCHEDULE</h2>
+              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">CLASS SCHEDULE</h2>
             </motion.div>
 
             {/* Day selector — horizontal scroll on mobile */}
@@ -433,25 +441,14 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Schedule grid */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedDay}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="text-center mb-4 sm:mb-6">
-                  <span className="heading-font text-2xl sm:text-3xl text-[#FFD700]">{DAY_KEYS[selectedDay]}</span>
-                </div>
-                <div className="space-y-1.5 sm:space-y-2 max-w-2xl mx-auto">
-                  {SCHEDULE[DAY_KEYS[selectedDay]].map((slot, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.05 }}
+            {/* Schedule grid: every day is in the HTML so crawlers see the full week. */}
+            {DAY_KEYS.map((day, d) => (
+              <div key={day} className={selectedDay === d ? "schedule-day" : "hidden"}>
+                <h3 className="heading-font text-2xl sm:text-3xl text-[#FFD700] text-center mb-4 sm:mb-6">{day}</h3>
+                <ul className="space-y-1.5 sm:space-y-2 max-w-2xl mx-auto">
+                  {SCHEDULE[day].map((slot) => (
+                    <li
+                      key={slot.time}
                       className={`flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 border transition-all ${
                         slot.highlight
                           ? "bg-[#FFD700] text-black border-[#FFD700]"
@@ -460,12 +457,11 @@ export default function Home() {
                     >
                       <span className={`heading-font text-base sm:text-xl md:text-2xl ${slot.highlight ? "text-black" : "text-[#FFD700]"}`}>{slot.time}</span>
                       <span className={`heading-font text-sm sm:text-lg md:text-xl ${slot.highlight ? "text-black" : "text-gray-300"}`}>{slot.label}</span>
-                    </motion.div>
+                    </li>
                   ))}
-                </div>
-
-              </motion.div>
-            </AnimatePresence>
+                </ul>
+              </div>
+            ))}
 
           </div>
         </section>
@@ -473,17 +469,17 @@ export default function Home() {
         {/* ════════════════ COACHES ════════════════ */}
         <section className="py-14 sm:py-24 px-4 bg-[#0F0F0F] relative">
           <div className="max-w-6xl mx-auto">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-10 sm:mb-16">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-10 sm:mb-16">
               <span className="marker-font text-[#FF006E] text-base sm:text-xl">{"// YOUR CREW"}</span>
-              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">COACHES</h2>
+              <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">MEET YOUR COACHES</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
               {COACHES.map((coach, i) => (
                 <motion.div
                   key={i}
-                  initial={{ y: 60, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
+                  initial={{ y: 60 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.15 }}
                   className="relative group"
@@ -507,7 +503,7 @@ export default function Home() {
         <TornEdge color="#D83728" />
         <section className="bg-[#D83728] py-12 sm:py-20 px-4 relative noise-bg">
           <div className="max-w-6xl mx-auto">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-8 sm:mb-12">
               <h2 className="heading-font text-4xl sm:text-6xl md:text-8xl text-white leading-tight">DISCOVER YOUR BEST YOU</h2>
               <p className="heading-font text-lg sm:text-2xl text-white/70 mt-2">
                 Call or text us at: <a href="tel:4053613471" onClick={() => trackEvent("contact_click", { method: "phone", location: "contact" })} className="text-[#FFD700] underline">(405) 361-3471</a> — Or drop in
@@ -516,7 +512,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
               {/* Map + address */}
-              <motion.div initial={{ x: -40, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true }}>
+              <motion.div initial={{ x: -40 }} whileInView={{ x: 0 }} viewport={{ once: true }}>
                 <div className="border-2 sm:border-4 border-[#FFD700] p-1.5 sm:p-2 bg-[#111]">
                   <iframe
                     src="https://www.google.com/maps?q=14310%20N%20Lincoln%20Blvd%20Suite%20300%2C%20Edmond%2C%20OK%2073013&output=embed"
@@ -535,7 +531,7 @@ export default function Home() {
               </motion.div>
 
               {/* Contact form */}
-              <motion.div initial={{ y: 20, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
+              <motion.div initial={{ y: 20 }} whileInView={{ y: 0 }} viewport={{ once: true }}>
                 <form ref={formRef} onSubmit={sendEmail} className="space-y-3 sm:space-y-4">
                   <div>
                     <label className="heading-font text-base sm:text-xl text-white/80 block mb-1">NAME</label>
@@ -587,7 +583,7 @@ export default function Home() {
             backgroundImage: "repeating-linear-gradient(0deg, #FFD700 0px, #FFD700 1px, transparent 1px, transparent 50px), repeating-linear-gradient(90deg, #FFD700 0px, #FFD700 1px, transparent 1px, transparent 50px)"
           }} />
           <div className="max-w-4xl mx-auto relative z-10">
-            <motion.div initial={{ y: 40, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="text-center mb-10 sm:mb-16">
+            <motion.div initial={{ y: 40 }} whileInView={{ y: 0 }} viewport={{ once: true }} className="text-center mb-10 sm:mb-16">
               <span className="marker-font text-[#FF006E] text-base sm:text-xl">{"// GOT QUESTIONS?"}</span>
               <h2 className="heading-font text-5xl sm:text-6xl md:text-8xl text-white mt-2">
                 FAQ<span className="text-[#FFD700]">s</span>
@@ -598,8 +594,8 @@ export default function Home() {
               {FAQ.map((faq, i) => (
                 <motion.details
                   key={i}
-                  initial={{ y: 30, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
+                  initial={{ y: 30 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                   className="group bg-[#111] border-2 border-[#222] hover:border-[#FFD700] transition-all duration-300"
@@ -627,8 +623,8 @@ export default function Home() {
             </div>
 
             <motion.div
-              initial={{ y: 30, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
+              initial={{ y: 30 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
               className="mt-8 sm:mt-12 text-center"

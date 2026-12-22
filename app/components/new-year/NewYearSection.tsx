@@ -29,7 +29,7 @@ function Pitch({ onSubmit, onCallClick }: Pick<NewYearSectionProps, "onSubmit" |
       <div className={styles.titleBlock}>
         <Image src="/rise-logo.png" alt="822 Athletics logo" width={160} height={116} priority className={styles.logo} />
         <h1>
-          <span className={`marker-font ${styles.tag}`}>{"// GROUP FITNESS IN EDMOND, OK"}</span>{" "}
+          <span className={`marker-font ${styles.tag}`}>{"// GYM & GROUP FITNESS IN EDMOND, OK"}</span>{" "}
           <span className={`heading-font ${styles.title}`}>
             <Headline />
             <Sparkle style={{ top: "-6%", left: "-3%" }} />
@@ -38,8 +38,8 @@ function Pitch({ onSubmit, onCallClick }: Pick<NewYearSectionProps, "onSubmit" |
         </h1>
       </div>
       <p className={styles.lede}>
-        Skip the resolution you forget by February. Start a healthier year with good food, good sweat and good
-        people at our family-friendly gym in Edmond.
+        Make this the New Year&apos;s resolution you keep past February. Lose weight, get stronger and feel better
+        with good food, good sweat and good people at our family-friendly gym in Edmond.
       </p>
       <Countdown />
       <div className={styles.sectionForm}>
