@@ -38,7 +38,7 @@
 .pitch { display: contents; }
 .pitch > * { order: 4; }
 .pitch > .titleBlock { order: 0; }
-.dropStage { order: 1; clip-path: inset(0 -100vw -200px); }
+.dropStage { order: 1; }
 .pitch > .sectionForm { order: 2; }
 .pitch > .countdown, .pitch > .started { order: 3; }
 
@@ -200,7 +200,7 @@
 @media (min-width: 768px) {
   .stage { grid-template-columns: 1.2fr 1fr; align-items: center; justify-items: stretch; gap: 48px; padding: 32px 32px 216px; text-align: left; }
   .pitch { display: block; }
-  .dropStage { clip-path: none; margin-top: -32px; }
+  .dropStage { margin-top: -32px; }
   .logo { width: 110px; margin: 0 0 12px; }
   .tag, .bandTag { font-size: 1.25rem; }
   .title { font-size: clamp(4.1rem, 8.4vw, 7.6rem); }
@@ -228,7 +228,9 @@
   .title { margin-top: 4px; font-size: clamp(3rem, 16vw, 5.5rem); }
   .dropStage { flex-direction: row; gap: 18px; margin-top: 10px; text-align: left; }
   .dropStage .ball { --size: 116px; flex: none; }
-  .dropStage .drop { padding-top: 0; }
+  /* No room for the long fall beside the plaque: the ball settles in from just above instead. */
+  .dropStage .drop { padding-top: 0; animation-name: dropShort; }
+  .dropStage .cable { display: none; }
   .plaque { margin-top: 0; }
   .plaque .offerName { font-size: 2.1rem; }
   .plaque .offerSummary { font-size: 1.2rem; }
@@ -260,6 +262,15 @@
   74% { transform: translateY(-34px); animation-timing-function: ease-in; }
   86% { transform: translateY(0); animation-timing-function: ease-out; }
   93% { transform: translateY(-8px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+@keyframes dropShort {
+  0% { opacity: 0; transform: translateY(-36px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  30% { opacity: 1; }
+  62% { transform: translateY(0); animation-timing-function: ease-out; }
+  74% { transform: translateY(-12px); animation-timing-function: ease-in; }
+  86% { transform: translateY(0); animation-timing-function: ease-out; }
+  93% { transform: translateY(-3px); animation-timing-function: ease-in; }
   100% { transform: translateY(0); }
 }
 @keyframes sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
