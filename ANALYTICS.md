@@ -15,10 +15,9 @@ Clarity is not loaded until this variable is set. If visitors are covered by a c
 
 Open **Reports → Engagement → Events** in GA4. The useful events are:
 
-- `lead_form_submit` — successful contact or popup lead; mark this as a key event/conversion.
-- `cta_click` — source is `hero`, `pricing`, `final`, or `floating`.
+- `lead_form_submit` — successful lead; `form_location` is `contact` or `new_year`; mark this as a key event/conversion.
+- `cta_click` — source is `new_year`, `pricing`, `final`, or `floating`.
 - `contact_click` — phone or text intent, with placement.
-- `kickstart_popup_view` / `kickstart_popup_dismiss` — whether the popup helps or interrupts.
 - `scroll_depth` — 25%, 50%, and 75% page depth.
 - `schedule_day_selected` and `faq_open` — content visitors actively explore.
 
