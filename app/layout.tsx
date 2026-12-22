@@ -26,9 +26,9 @@ const marker = Permanent_Marker({
 
 const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
-const title = "822 Athletics | Group Fitness Gym & Bootcamp in Edmond, OK";
+const title = "822 Athletics | Edmond, OK Gym - $99 New Year Kickstart";
 const description =
-	"Edmond's family-friendly group fitness gym. Unlimited classes, nutrition guidance & community. 21-Day Kickstart only $49. Call (405) 361-3471 today!";
+	"New Year. Stronger You. Get 6 weeks of unlimited coach-led classes and nutrition guidance for $99 in Edmond, OK. All levels welcome. Starts January 4.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://www.822athletics.com"),
@@ -45,10 +45,10 @@ export const metadata: Metadata = {
 		locale: "en_US",
 		images: [
 			{
-				url: "/banner-md.png",
-				width: 1750,
-				height: 743,
-				alt: "Group fitness class at 822 Athletics in Edmond, Oklahoma",
+				url: "/new-year-share.jpg",
+				width: 1200,
+				height: 630,
+				alt: "New Year. Stronger You. January Kickstart at 822 Athletics in Edmond, OK: 6 weeks of unlimited classes for $99",
 			},
 		],
 	},
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title,
 		description,
-		images: ["/banner-md.png"],
+		images: ["/new-year-share.jpg"],
 	},
 	...(googleSiteVerification
 		? { verification: { google: googleSiteVerification } }

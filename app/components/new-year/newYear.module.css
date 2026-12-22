@@ -1,0 +1,279 @@
+/* New Year offer in the homepage's look: flat yellow and pink on black, hard borders, offset shadows. */
+
+.section {
+  --yellow: #ffd700;
+  --pink: #ff006e;
+  --red: #d83728;
+  --black: #0a0a0a;
+  --grid:
+    linear-gradient(rgba(255, 215, 0, .05) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255, 215, 0, .05) 1px, transparent 1px) 0 0 / 60px 60px;
+}
+
+.fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.accent { display: block; color: var(--yellow); }
+.sparkle { position: absolute; width: .34em; height: .34em; animation: twinkle 2.6s ease-in-out infinite; }
+
+/* ---------- Section ---------- */
+
+.section { position: relative; background: var(--black); color: #fff; }
+
+.sky {
+  position: relative;
+  overflow: hidden;
+  background: var(--grid), radial-gradient(ellipse 80% 40% at 50% 100%, rgba(255, 0, 110, .5), rgba(216, 55, 40, .22) 55%, transparent), var(--black);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 18px 16px 128px;
+  text-align: center;
+}
+
+/* Phones: headline, then the ball and price, then the form. */
+.pitch { display: contents; }
+.pitch > * { order: 4; }
+.pitch > .titleBlock { order: 0; }
+.dropStage { order: 1; clip-path: inset(0 -100vw -200px); }
+.pitch > .sectionForm { order: 2; }
+.pitch > .countdown, .pitch > .started { order: 3; }
+
+.logo { width: 72px; height: auto; margin: 0 auto 8px; }
+.tag { display: block; font-size: 1rem; color: var(--pink); }
+.title { position: relative; display: inline-block; margin-top: 8px; font-size: clamp(3.4rem, 17.5vw, 7.5rem); line-height: .88; }
+.lede { max-width: 32rem; margin: 20px auto 0; font-size: 1.15rem; line-height: 1.4; font-weight: 600; color: #d1d5db; }
+
+.dropStage { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.plaque { position: relative; margin-top: 18px; }
+.offerName { font-size: 2.9rem; line-height: .95; color: #fff; }
+.offerSummary { font-size: 1.4rem; line-height: 1.2; font-weight: 700; color: var(--yellow); }
+.offerStart { margin-top: 4px; font-size: 1.15rem; font-weight: 600; color: #d1d5db; }
+
+.sectionForm {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--black);
+  border: 3px solid var(--yellow);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+.sent { padding: 14px 0 10px; font-size: 1.9rem; line-height: 1; color: var(--yellow); }
+
+.call { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 4px 0 -10px; font-size: 1.15rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; transition: color .2s; }
+.call:hover { color: var(--yellow); }
+
+.skyline { position: absolute; left: 0; bottom: -1px; width: 100%; height: 110px; pointer-events: none; }
+
+/* ---------- Lead form ---------- */
+
+.form { display: grid; gap: 10px; text-align: left; }
+.formLabel { font-size: 1.35rem; line-height: 1; letter-spacing: .02em; color: var(--yellow); }
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+  background: #fff;
+  border: 3px solid #fff;
+  border-radius: 0;
+  outline: none;
+}
+.input::placeholder { font-weight: 400; color: #5f5f5f; opacity: 1; }
+.input:focus { border-color: var(--pink); }
+.error { font-size: 1.05rem; font-weight: 600; color: #ff8fbf; }
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 28px 12px;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: .02em;
+  color: #000;
+  background: var(--yellow);
+  border: 3px solid #000;
+  transition: transform .2s, background-color .2s, color .2s, box-shadow .2s;
+}
+.submit { width: 100%; }
+.cta:hover { color: #fff; background: var(--pink); transform: translateY(-3px); box-shadow: 5px 5px 0 var(--yellow); }
+.cta:active { transform: none; box-shadow: none; }
+.cta:disabled { opacity: .7; }
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .8), transparent);
+  transform: translateX(-130%);
+  animation: shine 3.6s ease-in-out infinite;
+}
+.section :is(a, button):focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- Benefits band ---------- */
+
+.band { color: #000; background: var(--yellow); }
+.benefits { position: relative; z-index: 2; max-width: 1152px; margin: 0 auto; padding: 28px 16px 36px; }
+.bandTag { font-size: 1rem; color: #b3261a; }
+.benefitsTitle { margin-top: 6px; font-size: 3.2rem; line-height: .9; text-wrap: balance; }
+.benefitList { display: grid; gap: 14px; margin-top: 22px; }
+.benefit { display: grid; padding: 6px 0 6px 14px; border-left: 4px solid #000; animation: toast .6s cubic-bezier(.2, .9, .3, 1.2) both; transition: border-color .2s; }
+.benefit:hover { border-color: var(--red); }
+.benefitName { font-size: 1.75rem; line-height: 1; }
+.benefitDesc { font-size: 1.1rem; line-height: 1.35; font-weight: 600; color: #2b2500; }
+.bandCta { width: 100%; margin-top: 26px; color: var(--yellow); background: #000; }
+.bandCta:hover { box-shadow: 5px 5px 0 #000; }
+
+/* ---------- Ball drop ---------- */
+
+.ball { --size: 230px; position: relative; width: var(--size); font-size: calc(var(--size) / 10); }
+
+.rays {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 230%;
+  aspect-ratio: 1;
+  margin: -115% 0 0 -115%;
+  background: repeating-conic-gradient(rgba(255, 215, 0, .09) 0 7.5deg, transparent 7.5deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, #000 25%, transparent 92%);
+  mask: radial-gradient(closest-side, #000 25%, transparent 92%);
+  animation: raysIn .7s 1.35s ease-out both, spin 80s linear infinite;
+}
+
+.drop { position: relative; padding-top: 24%; animation: drop 1.9s both; }
+.sway { position: relative; transform-origin: 50% -60%; animation: sway 5s 1.9s ease-in-out infinite; }
+.bell { position: relative; display: block; width: 100%; height: auto; }
+.cable {
+  position: absolute;
+  left: 50%;
+  bottom: 94%;
+  width: 4px;
+  height: 900px;
+  margin-left: -2px;
+  background: repeating-linear-gradient(var(--yellow) 0 8px, transparent 8px 13px);
+}
+.glint { opacity: 0; animation: glint 3.5s ease-in-out infinite; }
+
+/* The plate is centred on the round body, which sits below the handle. */
+.price, .flash {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  width: 5.3em;
+  height: 5.3em;
+  margin: -2.65em 0 0 -2.65em;
+  border-radius: 50%;
+}
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--red);
+  line-height: 1;
+  animation: pop .7s 1.25s cubic-bezier(.2, 1.7, .4, 1) both;
+}
+.amount { display: flex; align-items: flex-start; font-size: 3.4em; line-height: 1; transform: translateY(.05em); }
+.dollar { font-size: .5em; line-height: 1.15; }
+.flash { background: radial-gradient(circle, #fff, rgba(255, 215, 0, .7) 40%, transparent 70%); opacity: 0; animation: flash .9s 1.2s ease-out; }
+
+/* ---------- Countdown ---------- */
+
+.countdown { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+.unit { width: 72px; text-align: center; }
+.unitWindow { display: block; overflow: hidden; padding: 8px 0 3px; font-size: 2.7rem; line-height: 1; color: var(--yellow); background: #111; border: 2px solid #333; }
+.unitValue { display: block; font-variant-numeric: tabular-nums; animation: roll .35s cubic-bezier(.2, .9, .3, 1.2); }
+.unitLabel { display: block; margin-top: 5px; font-size: 1rem; line-height: 1; font-weight: 600; color: #d1d5db; }
+.started { margin-top: 24px; font-size: 2.1rem; line-height: 1; color: var(--yellow); }
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 768px) {
+  .stage { grid-template-columns: 1.2fr 1fr; align-items: center; justify-items: stretch; gap: 48px; padding: 32px 32px 216px; text-align: left; }
+  .pitch { display: block; }
+  .dropStage { clip-path: none; margin-top: -32px; }
+  .logo { width: 110px; margin: 0 0 12px; }
+  .tag, .bandTag { font-size: 1.25rem; }
+  .title { font-size: clamp(4.1rem, 8.4vw, 7.6rem); }
+  .pitch .lede { margin-left: 0; font-size: 1.4rem; }
+  .countdown { justify-content: flex-start; }
+  .unit { width: 88px; }
+  .unitWindow { font-size: 3.4rem; }
+  .ball { --size: 330px; }
+  .skyline { height: 190px; }
+  .sectionForm { padding: 20px; }
+
+  .benefits { display: grid; grid-template: auto 1fr / 1fr 1.2fr; gap: 28px 56px; padding: 56px 32px 64px; }
+  .benefitsTitle { font-size: 6rem; }
+  .benefitList { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+  .benefitName { font-size: 2.1rem; }
+  .benefitDesc { font-size: 1.25rem; }
+  .bandCta { align-self: start; justify-self: start; width: auto; margin-top: 0; }
+
+}
+
+/* The section opens the page, so keep its form above the fold on phones and short laptops. */
+@media (max-width: 767px) {
+  .stage { padding-top: 12px; }
+  .logo { width: 58px; margin-bottom: 4px; }
+  .title { margin-top: 4px; font-size: clamp(3rem, 16vw, 5.5rem); }
+  .dropStage { flex-direction: row; gap: 18px; margin-top: 10px; text-align: left; }
+  .dropStage .ball { --size: 116px; flex: none; }
+  .dropStage .drop { padding-top: 0; }
+  .plaque { margin-top: 0; }
+  .plaque .offerName { font-size: 2.1rem; }
+  .plaque .offerSummary { font-size: 1.2rem; }
+  .sectionForm { margin-top: 14px; padding: 14px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stage { gap: 32px; }
+  .dropStage .ball { --size: 250px; }
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  .stage { padding-top: 14px; }
+  .dropStage { margin-top: -14px; }
+  .logo { width: 76px; margin-bottom: 4px; }
+  .title { margin-top: 2px; font-size: clamp(3.8rem, 6.4vw, 5.2rem); }
+  .pitch .lede { max-width: 36rem; margin-top: 10px; font-size: 1.15rem; }
+  .pitch .countdown { margin-top: 12px; }
+  .pitch .unitWindow { padding-top: 5px; font-size: 2.3rem; }
+  .sectionForm { margin-top: 14px; padding: 14px; }
+  .dropStage .ball { --size: 270px; }
+}
+
+/* ---------- Motion ---------- */
+
+.zone[data-live="false"] *, .zone[data-live="false"] *::after { animation-play-state: paused !important; }
+
+@keyframes drop {
+  0% { transform: translateY(-560px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  62% { transform: translateY(0); animation-timing-function: ease-out; }
+  74% { transform: translateY(-34px); animation-timing-function: ease-in; }
+  86% { transform: translateY(0); animation-timing-function: ease-out; }
+  93% { transform: translateY(-8px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+@keyframes sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+@keyframes pop { from { opacity: 0; transform: scale(0) rotate(-200deg); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(3.4); } }
+@keyframes raysIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes glint { 0%, 78%, 100% { opacity: 0; } 86% { opacity: .95; } }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes shine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(330%); } }
+@keyframes roll { from { opacity: .35; transform: translateY(-45%); } to { opacity: 1; transform: none; } }
+@keyframes toast { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .section *, .section *::after { animation: none !important; transition: none !important; }
+  .cta::after { display: none; }
+}
