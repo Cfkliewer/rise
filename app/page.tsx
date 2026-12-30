@@ -281,7 +281,7 @@ export default function Home() {
           <div className="animate-ticker whitespace-nowrap flex">
             {Array(8).fill(null).map((_, i) => (
               <span key={i} aria-hidden={i > 0} className="heading-font text-sm sm:text-lg tracking-[0.2em] sm:tracking-[0.3em] mx-4 sm:mx-8">
-                NEW YEAR. STRONGER YOU. — JANUARY KICKSTART — $99 — 6 WEEKS UNLIMITED CLASSES — STARTS JANUARY 4 — 822 ATHLETICS — EDMOND OK —
+                NEW YEAR. STRONGER YOU. — JANUARY KICKSTART — $99 — 6 WEEKS UNLIMITED CLASSES — STARTS JANUARY 9 — 822 ATHLETICS — EDMOND OK —
               </span>
             ))}
           </div>
@@ -357,7 +357,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="text-center md:text-left">
                   <h3 className="heading-font text-2xl sm:text-4xl md:text-5xl text-white">JANUARY KICKSTART</h3>
-                  <p className="heading-font text-lg sm:text-2xl text-[#FFD700]">6 WEEKS OF UNLIMITED CLASSES — STARTS JANUARY 4</p>
+                  <p className="heading-font text-lg sm:text-2xl text-[#FFD700]">6 WEEKS OF UNLIMITED CLASSES — STARTS JANUARY 9</p>
                   <ul className="mt-2 sm:mt-3 space-y-0.5 sm:space-y-1">
                     {OFFER.benefits.map(({ title }, i) => (
                       <li key={i} className="text-white/80 font-semibold text-sm sm:text-lg flex items-center gap-2">
@@ -654,7 +654,7 @@ export default function Home() {
             <h2 className="heading-font text-[11vw] sm:text-[12vw] md:text-[6rem] text-white leading-[0.9]">
               STOP<br /><span className="text-[#FFD700]">WAITING.</span>
             </h2>
-            <p className="marker-font text-base sm:text-xl md:text-2xl text-white/80 mt-4 sm:mt-6 transform -rotate-1">New year. Stronger you. We start January 4.</p>
+            <p className="marker-font text-base sm:text-xl md:text-2xl text-white/80 mt-4 sm:mt-6 transform -rotate-1">New year. Stronger you. We start January 9.</p>
             <div className="mt-8 sm:mt-12">
               <button onClick={() => goToForm("final", OFFER.leadGoal)} className="w-full sm:w-auto bg-[#FFD700] text-black heading-font text-xl sm:text-2xl md:text-3xl px-8 sm:px-12 py-4 sm:py-5 border-3 sm:border-4 border-black active:bg-white hover:bg-white transition-all duration-200 transform hover:-translate-y-1 hover:shadow-[8px_8px_0px_#FFD700]">
                 JOIN FOR $99

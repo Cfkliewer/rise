@@ -28,7 +28,7 @@ const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const title = "Gym in Edmond, OK | $99 New Year Kickstart | 822 Athletics";
 const description =
-	"Keep your New Year's resolution: 6 weeks of unlimited coach-led classes plus nutrition guidance for $99 at our Edmond, OK gym. Beginners welcome. Starts Jan 4.";
+	"Keep your New Year's resolution: 6 weeks of unlimited coach-led classes plus nutrition guidance for $99 at our Edmond, OK gym. Beginners welcome. Starts Jan 9.";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://www.822athletics.com"),

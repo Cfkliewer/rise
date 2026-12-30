@@ -1,7 +1,7 @@
 // Shown on the page and in the FAQPage structured data, which must match.
 //
 // TODO(owner): questions worth adding once the facts are confirmed:
-// - Can I still join if I miss the January 4 start? (sign-up cutoff)
+// - Can I still join if I miss the January 9 start? (sign-up cutoff)
 // - Is there a contract after the 6 weeks, and is there a rate for Kickstart members who stay?
 // - How is the $99 paid, and who qualifies (new members only)?
 // - What the nutrition guidance looks like (written plan, check-ins, 1-on-1), class length, class size.
@@ -9,7 +9,7 @@ export const FAQ = [
 	{
 		question: "What is the New Year January Kickstart at 822 Athletics?",
 		answer:
-			"The January Kickstart is our New Year offer: 6 weeks of unlimited classes for $99, starting January 4. It includes coach-led workouts, nutrition guidance, accountability and support, and a true community at our gym in Edmond, OK. Beginners and all fitness levels are welcome.",
+			"The January Kickstart is our New Year offer: 6 weeks of unlimited classes for $99, starting January 9. It includes coach-led workouts, nutrition guidance, accountability and support, and a true community at our gym in Edmond, OK. Beginners and all fitness levels are welcome.",
 	},
 	{
 		question: "Can the January Kickstart help me lose weight?",
@@ -29,7 +29,7 @@ export const FAQ = [
 	{
 		question: "How do I sign up for the January Kickstart?",
 		answer:
-			"Enter your email or mobile number on this page, or call or text us at (405) 361-3471. A coach will reach out to get you set up before we start on January 4.",
+			"Enter your email or mobile number on this page, or call or text us at (405) 361-3471. A coach will reach out to get you set up before we start on January 9.",
 	},
 	{
 		question: "What happens after the 6 weeks?",
