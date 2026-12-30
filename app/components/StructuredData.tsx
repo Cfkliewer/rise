@@ -68,7 +68,7 @@ const structuredData = {
 					"@id": `${SITE}#january-kickstart`,
 					name: `${OFFER.name}: ${OFFER.summary}`,
 					description:
-						"New Year gym offer in Edmond, OK: 6 weeks of unlimited coach-led classes with nutrition guidance, accountability and support. Beginners and all fitness levels welcome. Starts January 4, 2027.",
+						"New Year gym offer in Edmond, OK: 6 weeks of unlimited coach-led classes with nutrition guidance, accountability and support. Beginners and all fitness levels welcome. Starts January 9, 2027.",
 					price: OFFER.price.toFixed(2),
 					priceCurrency: "USD",
 					availability: "https://schema.org/InStock",

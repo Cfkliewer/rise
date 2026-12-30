@@ -4,9 +4,9 @@ export const OFFER = {
   price: 99,
   duration: "6 weeks",
   summary: "6 weeks of unlimited classes",
-  startLabel: "Starts January 4",
+  startLabel: "Starts January 9",
   // Midnight in Edmond, OK (US Central, standard time).
-  startsAt: "2027-01-04T00:00:00-06:00",
+  startsAt: "2027-01-09T00:00:00-06:00",
   cta: "Reserve your spot now",
   leadGoal: "January Kickstart ($99 / 6 weeks)",
   benefits: [
